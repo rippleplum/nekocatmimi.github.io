@@ -1,407 +1,165 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>第一届我家新猫咪命名大赛 | 官方页面</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Design Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'neko-cream': '#fdfbf7',
-                        'neko-paper': '#f0e6d2',
-                        'neko-brown': '#5d4037',
-                        'neko-accent': '#e67e22',
-                        'neko-secondary': '#8d6e63',
-                    },
-                    fontFamily: {
-                        'serif': ['"Noto Serif SC"', 'serif'],
-                        'sans': ['"Noto Sans SC"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #fdfbf7;
-            color: #5d4037;
-        }
-        .paper-shadow {
-            box-shadow: 0 4px 6px -1px rgba(93, 64, 55, 0.1), 0 2px 4px -1px rgba(93, 64, 55, 0.06);
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 100%;
-            height: 300px;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f0e6d2; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #8d6e63; 
-            border-radius: 4px;
-        }
-    </style>
-
-    <!-- Chosen Palette: Warm Neutral/Academic (Cream, Brown, Soft Orange) -->
-    <!-- Application Structure Plan: 
-         1. Header: Official Announcement title + Netdisk Link.
-         2. Context Section (Left Col): "Research Object Analysis" (The Cat). Uses text from PDF 1 + Radar Chart for personality.
-         3. Contest Section (Right Col): "Protocol & Rules". Uses text from PDF 2 + Timeline.
-         4. Interaction: Submission Simulator (Mock input) + Prize Visualization.
-         Reasoning: Splits the 'Scientific' background from the 'Administrative' rules for clarity.
-    -->
-    <!-- Visualization & Content Choices:
-         - Radar Chart: To visualize the abstract "Appearance/Personality" traits mentioned (Innocent vs Plotting).
-         - Donut Chart: To visualize the "State Transition" (Alert vs Rotting).
-         - Text Blocks: Direct quotes from the "References" style in the source PDF.
-    -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>查理 Charlie · 我家猫咪</title>
+<meta name="description" content="查理 Charlie，我家的新猫咪。生活照、性格和日常，可以互动的猫猫网站。">
+<style>
+:root{--bg:#fdfbf7;--card:#fff;--ink:#5d4037;--muted:#8d6e63;--line:#f0e6d2;--accent:#e67e22;--accent2:#d84315}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(253,251,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:0 auto;padding:14px 20px}
+nav b{font-size:18px} nav div a{margin-left:18px;color:var(--ink);font-size:14px}
+.hero{padding:56px 0 28px;text-align:center;position:relative}
+.catface{font-size:64px;display:inline-block;cursor:pointer;user-select:none;transition:transform .18s ease;animation:bob 3s ease-in-out infinite}
+.catface:hover{transform:scale(1.12) rotate(-4deg)} .catface:active{transform:scale(.92)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1{font-size:48px;line-height:1.2;margin:8px 0}
+.hero p{font-size:18px;color:var(--muted);max-width:600px;margin:0 auto 12px}
+.en{font-size:14px;color:#a1887f}
+.tag{display:inline-block;background:#fff3e0;color:#bf6a1a;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;margin:0 6px 8px 0}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;font-size:15px;margin:4px 6px 4px 0} .btn:hover{opacity:.88}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+section{padding:32px 0} h2{font-size:24px;margin:0 0 6px} h2 span{font-size:14px;color:#a1887f;font-weight:400;margin-left:8px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 4px 6px -1px rgba(93,64,55,.08)}
+.card p{color:var(--muted);margin:6px 0 12px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.bar{margin:10px 0}.bar label{display:flex;justify-content:space-between;font-size:14px}.bar .track{height:10px;background:#f0e6d2;border-radius:999px;overflow:hidden}.bar .fill{height:100%;width:0;background:linear-gradient(90deg,#f6ad55,#e67e22);border-radius:999px;transition:width 1s ease}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:640px){.gallery{grid-template-columns:1fr}.hero h1{font-size:36px}}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+figure:hover{transform:translateY(-4px);box-shadow:0 12px 24px -8px rgba(93,64,55,.25)}
+figure.hidden{display:none}
+figure img{width:100%;height:260px;object-fit:cover;display:block;transition:transform .4s ease}
+figure:hover img{transform:scale(1.05)}
+figcaption{padding:12px 14px;font-size:14px} figcaption span{display:block;font-size:12px;color:#a1887f}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;padding:20px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:92vw;max-height:72vh;border-radius:16px;object-fit:contain;background:#fff}
+#lightbox p{color:#fff;margin:14px 0 0}
+#lightbox button{background:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;margin:12px 4px 0}
+.heart{position:absolute;font-size:22px;pointer-events:none;animation:floatUp 1s ease forwards}
+@keyframes floatUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-70px) scale(1.4)}}
+.quiz-opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;font-size:15px;color:var(--ink)}
+.quiz-opt:hover{border-color:var(--accent)} .quiz-opt.right{border-color:#2e7d32;background:#e8f5e9} .quiz-opt.wrong{border-color:#c62828;background:#ffebee}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px;text-align:center}
+</style>
 </head>
-<body class="font-sans antialiased selection:bg-neko-accent selection:text-white pb-20">
-
-    <!-- Navbar / Header -->
-    <nav class="bg-neko-brown text-neko-cream sticky top-0 z-50 shadow-lg border-b-4 border-neko-accent">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="text-3xl">🐱</div>
-                <div>
-                    <h1 class="text-xl font-bold font-serif tracking-wide">第一届新成员命名大赛</h1>
-                    <p class="text-xs text-neko-paper opacity-80">The 1st Naming Contest for New Family Member</p>
-                </div>
-            </div>
-            
-            <!-- Netdisk Link Button -->
-            <div class="hidden md:block">
-                <div class="bg-neko-paper text-neko-brown px-4 py-2 rounded-lg text-sm font-bold shadow flex flex-col items-end">
-                    <span>📂 原始文件下载 (百度网盘)</span>
-                    <div class="flex gap-2 text-xs mt-1">
-                        <a href="https://pan.baidu.com/s/1ICnIF44xRPPEkFhBqCUcdA?pwd=neko" target="_blank" class="hover:text-neko-accent underline">点击跳转</a>
-                        <span class="text-neko-secondary">|</span>
-                        <span class="cursor-pointer hover:text-neko-accent" onclick="copyCode()">提取码: neko (点击复制)</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
-    
-    <!-- Mobile Netdisk Link (Visible only on small screens) -->
-    <div class="md:hidden bg-neko-paper p-3 text-center border-b border-neko-brown/20">
-        <p class="text-sm font-bold">📂 原始文件下载</p>
-        <p class="text-xs mt-1">
-            <a href="https://pan.baidu.com/s/1ICnIF44xRPPEkFhBqCUcdA?pwd=neko" target="_blank" class="text-neko-accent underline">打开百度网盘</a> 
-            <span class="mx-2 text-gray-400">|</span>
-            <span class="cursor-pointer font-mono bg-white px-1 rounded border border-gray-300" onclick="copyCode()">neko</span>
-        </p>
-    </div>
-
-    <!-- Main Content Area -->
-    <main class="container mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-        <!-- INTRO HERO -->
-        <div class="lg:col-span-12 text-center mb-4">
-            <span class="inline-block bg-neko-accent text-white px-3 py-1 rounded-full text-xs font-bold mb-2 tracking-widest uppercase">Official Notice</span>
-            <h2 class="text-3xl md:text-5xl font-serif font-bold text-neko-brown mb-4">关于我家新猫咪命名大赛的正式通知</h2>
-            <p class="text-neko-secondary max-w-2xl mx-auto text-lg leading-relaxed">
-                “为妥善解决我家新入住成员（猫咪，暂未命名）在日常生活中缺乏合法称呼的问题，现公开征集其姓名。”
-            </p>
-        </div>
-
-        <!-- LEFT COLUMN: RESEARCH OBJECT (Based on PDF 1) -->
-        <div class="lg:col-span-7 flex flex-col gap-6">
-            
-            <!-- Section Header -->
-            <div class="border-l-4 border-neko-accent pl-4">
-                <h3 class="text-2xl font-serif font-bold text-neko-brown">一、研究对象基本情况说明</h3>
-                <p class="text-sm text-neko-secondary">Reference: 猫咪基本情况说明.pdf</p>
-            </div>
-
-            <!-- Taxonomy Card -->
-            <div class="bg-white rounded-xl p-6 paper-shadow border border-neko-paper">
-                <h4 class="font-bold text-lg mb-3 flex items-center">
-                    <span class="mr-2">🔬</span> [1] 物种来源与分类学背景
-                </h4>
-                <div class="bg-neko-cream p-4 rounded-lg font-mono text-sm text-neko-brown mb-4">
-                    脊索动物门 (Chordata) > 哺乳纲 (Mammalia) > 食肉目 (Carnivora) > 猫科 (Felidae) > 家猫属 (Felis)
-                </div>
-                <p class="text-neko-secondary leading-relaxed">
-                    据观察，其行为表现符合典型家猫特征，包括但不限于：<span class="font-bold text-neko-brown">随机冲刺</span>、<span class="font-bold text-neko-brown">突然静止</span>、对塑料袋和纸箱表现出高度兴趣。
-                </p>
-            </div>
-
-            <!-- Appearance & Behavior Analysis (Charts) -->
-            <div class="bg-white rounded-xl p-6 paper-shadow border border-neko-paper">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Text Description -->
-                    <div>
-                        <h4 class="font-bold text-lg mb-3 flex items-center">
-                            <span class="mr-2">📝</span> [2] 个体外观与形态
-                        </h4>
-                        <p class="text-sm text-neko-secondary mb-4 leading-relaxed">
-                            该个体目前体型中等，外观呈现出<span class="bg-yellow-100 px-1 rounded">“看起来很乖但可能在憋坏”</span>的综合特征。面部表情在“无辜”与“我知道你在看我”之间动态切换。
-                        </p>
-                        <h4 class="font-bold text-lg mb-3 flex items-center mt-6">
-                            <span class="mr-2">🏃</span> [3] 行为学初步观察
-                        </h4>
-                        <p class="text-sm text-neko-secondary leading-relaxed">
-                            该猫在陌生环境中展现出有限但稳定的探索欲，能在短时间内完成从“警惕”到“摆烂”的状态转移。
-                        </p>
-                    </div>
-
-                    <!-- Charts Area -->
-                    <div class="flex flex-col gap-4">
-                        <!-- Radar Chart: Personality -->
-                        <div class="bg-neko-cream rounded-lg p-2 border border-neko-paper flex flex-col items-center">
-                            <h5 class="text-xs font-bold text-neko-secondary mb-2 uppercase tracking-wide">综合特征雷达图 (Data Viz)</h5>
-                            <div class="chart-container" style="height: 200px;">
-                                <canvas id="catRadarChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Image Placeholders (Mimicking Fig 1-5 in PDF) -->
-<!-- Image Gallery -->
-<div class="bg-white rounded-xl p-6 paper-shadow border border-neko-paper">
-    <h4 class="font-bold text-lg mb-4">[附录] 影像资料存档 (图1-图5)</h4>
-
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-
-        <!-- 图1 -->
-        <div class="aspect-square bg-neko-paper rounded-lg overflow-hidden">
-            <img src="./2.jpg"
-                 alt="图1 卧姿"
-                 class="w-full h-full object-cover hover:scale-105 transition">
-            <div class="text-xs font-bold text-center mt-1">图1 卧姿</div>
-        </div>
-
-        <!-- 图2 -->
-        <div class="aspect-square bg-neko-paper rounded-lg overflow-hidden">
-            <img src="./3.jpg"
-                 alt="图2 睡姿"
-                 class="w-full h-full object-cover hover:scale-105 transition">
-            <div class="text-xs font-bold text-center mt-1">图2 睡姿</div>
-        </div>
-
-        <!-- 图3 -->
-        <div class="aspect-square bg-neko-paper rounded-lg overflow-hidden">
-            <img src="./4.jpg"
-                 alt="图3 主视图"
-                 class="w-full h-full object-cover hover:scale-105 transition">
-            <div class="text-xs font-bold text-center mt-1">图3 主视图</div>
-        </div>
-
-        <!-- 图4（如果你暂时没有，可以留占位） -->
-        <div class="aspect-square bg-neko-paper rounded-lg overflow-hidden">
-            <img src="./1.jpg"
-                 alt="图4 主视图"
-                 class="w-full h-full object-cover hover:scale-105 transition">
-            <div class="text-xs font-bold text-center mt-1">图3 主视图</div>
-        </div>
-
-    </div>
+<body>
+<header><nav><b>查理 Charlie</b><div><a href="#about">关于</a><a href="#photos">生活照</a><a href="#play">互动</a></div></nav></header>
+<main class="wrap">
+<div class="hero">
+<div class="catface" id="catface" title="点一点，摸摸查理">🐱</div>
+<h1>查理 Charlie</h1>
+<p class="en">Hi, I'm Charlie.</p>
+<p>我家的新成员，一只看起来很乖、但可能在憋坏的猫。点一下上面的猫，摸摸它。</p>
+<p id="petMsg" style="min-height:24px;font-size:15px;color:var(--accent);font-weight:700">已摸 <span id="petCount">0</span> 次 · 查理现在很淡定</p>
+<div><span class="tag">无辜感</span><span class="tag">纸箱爱好者</span><span class="tag">摆烂速度很快</span><span class="tag">随机冲刺</span></div>
 </div>
 
+<section id="about" class="reveal"><h2>关于查理 <span>About Charlie</span></h2><div class="card">
+<p>查理刚到家不久，体型中等，面部表情在“无辜”和“我知道你在看我”之间动态切换。平时喜欢随机冲刺、突然静止，对塑料袋和纸箱表现出高度兴趣。</p>
+<p>在陌生环境里，它能在短时间内完成从“警惕”到“摆烂”的状态转移，适应得比想象中快。</p>
+<div class="bar"><label><span>无辜感 Innocence</span><span>90</span></label><div class="track"><div class="fill" data-w="90"></div></div></div>
+<div class="bar"><label><span>憋坏指数 Scheming</span><span>85</span></label><div class="track"><div class="fill" data-w="85"></div></div></div>
+<div class="bar"><label><span>纸箱兴趣 Box Love</span><span>95</span></label><div class="track"><div class="fill" data-w="95"></div></div></div>
+<div class="bar"><label><span>摆烂速度 Rotting Speed</span><span>88</span></label><div class="track"><div class="fill" data-w="88"></div></div></div>
+</div></section>
 
-        <!-- RIGHT COLUMN: CONTEST RULES (Based on PDF 2) -->
-        <div class="lg:col-span-5 flex flex-col gap-6">
+<section id="photos" class="reveal"><h2>生活照 <span>Life in photos</span></h2>
+<p class="sub">点照片可以放大，左右切换。也可以按类型筛选。</p>
+<div>
+<button class="btn active" data-filter="all">全部</button>
+<button class="btn ghost" data-filter="rest">休息中</button>
+<button class="btn ghost" data-filter="daily">日常</button>
+<button class="btn ghost" id="randomPhoto">🎲 随机一张</button>
+</div>
+<div class="gallery" id="gallery" style="margin-top:16px">
+<figure data-tag="rest"><img src="https://raw.githubusercontent.com/rippleplum/nekocatmimi.github.io/main/2.jpg" alt="查理卧姿" loading="lazy"><figcaption>卧姿<span>Resting</span></figcaption></figure>
+<figure data-tag="rest"><img src="https://raw.githubusercontent.com/rippleplum/nekocatmimi.github.io/main/3.jpg" alt="查理睡姿" loading="lazy"><figcaption>睡姿<span>Sleeping</span></figcaption></figure>
+<figure data-tag="daily"><img src="https://raw.githubusercontent.com/rippleplum/nekocatmimi.github.io/main/4.jpg" alt="查理正面" loading="lazy"><figcaption>正面<span>Front view</span></figcaption></figure>
+<figure data-tag="daily"><img src="https://raw.githubusercontent.com/rippleplum/nekocatmimi.github.io/main/1.jpg" alt="查理日常" loading="lazy"><figcaption>日常<span>Everyday Charlie</span></figcaption></figure>
+</div>
+<p style="color:var(--muted);font-size:14px;margin-top:16px">照片会慢慢加，想放新的生活照随时发我。</p>
+</section>
 
-            <!-- Section Header -->
-            <div class="border-l-4 border-neko-secondary pl-4">
-                <h3 class="text-2xl font-serif font-bold text-neko-brown">二、命名比赛执行案</h3>
-                <p class="text-sm text-neko-secondary">Reference: 猫咪命名比赛说明.pdf</p>
-            </div>
+<section id="play" class="reveal"><h2>和查理玩一会 <span>Play with Charlie</span></h2>
+<div class="card">
+<h3 style="margin-top:0">查理今天的心情</h3>
+<p id="moodText">点下面按钮，看看查理今天想干嘛。</p>
+<button class="btn" id="moodBtn">看看今天的心情</button>
+<button class="btn ghost" id="dailyMoodBtn">今日固定心情</button>
+</div>
+<div class="card">
+<h3 style="margin-top:0">测测你和查理的默契</h3>
+<p id="quizQ">1/3 · 查理最喜欢什么？</p>
+<div id="quizOpts"></div>
+<p id="quizResult" style="font-weight:700;color:var(--accent)"></p>
+<button class="btn ghost" id="quizRestart" style="display:none">再测一次</button>
+</div>
+</section>
+</main>
 
-            <!-- Timeline Widget -->
-            <div class="bg-white rounded-xl p-6 paper-shadow border border-neko-paper relative overflow-hidden">
-                <div class="absolute top-0 right-0 bg-red-50 text-red-500 text-xs px-2 py-1 font-bold rounded-bl-lg">URGENT</div>
-                <h4 class="font-bold text-lg mb-4">⏳ 赛程安排</h4>
-                <div class="relative pl-4 border-l-2 border-neko-paper space-y-6">
-                    <div class="relative">
-                        <div class="absolute -left-[21px] bg-neko-accent w-4 h-4 rounded-full border-2 border-white"></div>
-                        <p class="text-xs text-neko-secondary font-bold">NOW - FEB 2 (21:00)</p>
-                        <p class="font-bold text-neko-brown">公开征集阶段</p>
-                        <p class="text-xs text-gray-500">私信提交名字 (中文/英文/日语)</p>
-                    </div>
-                    <div class="relative">
-                        <div class="absolute -left-[21px] bg-neko-paper w-4 h-4 rounded-full border-2 border-white"></div>
-                        <p class="text-xs text-neko-secondary font-bold">FEB 3</p>
-                        <p class="font-bold text-neko-brown">决赛投票阶段</p>
-                        <p class="text-xs text-gray-500">朋友圈公开投票，选出最终“官方姓名”</p>
-                    </div>
-                </div>
-            </div>
+<div id="lightbox" role="dialog" aria-label="照片放大">
+<img id="lbImg" src="" alt="">
+<p id="lbCap"></p>
+<div><button id="lbPrev">← 上一张</button><button id="lbNext">下一张 →</button><button id="lbClose">关闭</button></div>
+</div>
 
-            <!-- Judging Criteria -->
-            <div class="bg-neko-brown text-neko-cream rounded-xl p-6 shadow-lg">
-                <h4 class="font-bold text-lg mb-4 border-b border-neko-cream/20 pb-2">⚖️ 评选标准 (The "Standard")</h4>
-                <p class="text-sm opacity-90 mb-4">本人将对所有投稿进行统一评审，评选保证主观、公平、平开、公正。</p>
-                
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-white/10 p-2 rounded text-center">
-                        <div class="text-xl">🔥</div>
-                        <div class="text-xs font-bold mt-1">夯 (Solid)</div>
-                    </div>
-                    <div class="bg-white/10 p-2 rounded text-center">
-                        <div class="text-xl">👑</div>
-                        <div class="text-xs font-bold mt-1">顶级 (Top-tier)</div>
-                    </div>
-                    <div class="bg-white/10 p-2 rounded text-center">
-                        <div class="text-xl">🤵</div>
-                        <div class="text-xs font-bold mt-1">人上人 (Elite)</div>
-                    </div>
-                    <div class="bg-white/10 p-2 rounded text-center">
-                        <div class="text-xl">🤖</div>
-                        <div class="text-xs font-bold mt-1">NPC感</div>
-                    </div>
-                </div>
-                <p class="text-xs text-center mt-4 opacity-60 italic">注：解释权、最终决定权及临时变卦权均归本人所有。</p>
-            </div>
+<footer><div class="wrap">© 2026 查理 Charlie · 照片会持续更新</div></footer>
 
-            <!-- Prizes -->
-            <div class="bg-white rounded-xl p-6 paper-shadow border border-neko-paper">
-                <h4 class="font-bold text-lg mb-4">🏆 奖项设置</h4>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3 p-3 bg-yellow-50 rounded-lg border border-yellow-100">
-                        <span class="text-2xl">🥇</span>
-                        <div>
-                            <span class="block font-bold text-neko-brown">冠军 (最终采用)</span>
-                            <span class="text-sm text-neko-secondary">自选奶茶一杯 + 猫咪明信片一张</span>
-                        </div>
-                    </li>
-                    <li class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100">
-                        <span class="text-2xl">🎖️</span>
-                        <div>
-                            <span class="block font-bold text-neko-brown">参与奖 (前30名)</span>
-                            <span class="text-sm text-neko-secondary">本人主观认定为“夯”的投稿者，获明信片一张</span>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+<script>
+// Scroll reveal + animated bars
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-        </div>
+// Pet Charlie
+let pets=parseInt(localStorage.getItem('charliePets')||'0',10);
+const countEl=document.getElementById('petCount'),msgEl=document.getElementById('petMsg'),face=document.getElementById('catface');
+const meows=['喵~','呼噜呼噜~','喵呜~','（查理蹭了蹭你的手）','（查理翻了个身，继续睡）'];
+function renderPets(){countEl.textContent=pets;let m='查理现在很淡定';if(pets>=20)m='查理已经完全信任你了';else if(pets>=10)m='查理开始呼噜了';else if(pets>=5)m='查理眯起了眼睛';msgEl.innerHTML='已摸 <span id="petCount">'+pets+'</span> 次 · '+m;}
+renderPets();
+face.addEventListener('click',e=>{pets++;localStorage.setItem('charliePets',pets);renderPets();
+const h=document.createElement('span');h.className='heart';h.textContent=Math.random()>.5?'❤️':'✨';const r=face.getBoundingClientRect();h.style.left=(r.left+r.width/2-10)+'px';h.style.top=(r.top-10)+'px';h.style.position='fixed';document.body.appendChild(h);setTimeout(()=>h.remove(),1000);
+msgEl.textContent=meows[Math.floor(Math.random()*meows.length)]+' · 已摸 '+pets+' 次';});
 
-        <!-- FULL WIDTH: MOCK SUBMISSION FORM -->
+// Gallery filter
+const figs=[...document.querySelectorAll('#gallery figure')];
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;figs.forEach(fig=>fig.classList.toggle('hidden',f!=='all'&&fig.dataset.tag!==f));}));
+document.getElementById('randomPhoto').addEventListener('click',()=>{const v=figs.filter(f=>!f.classList.contains('hidden'));openLb(v[Math.floor(Math.random()*v.length)]);});
 
+// Lightbox
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');let cur=0;
+function visibleFigs(){return figs.filter(f=>!f.classList.contains('hidden'));}
+function openLb(fig){const list=visibleFigs();cur=list.indexOf(fig);const img=fig.querySelector('img');lbImg.src=img.src;lbImg.alt=img.alt;lbCap.textContent=fig.querySelector('figcaption').firstChild.textContent+' · '+(cur+1)+' / '+list.length;lb.classList.add('open');}
+function step(d){const list=visibleFigs();cur=(cur+d+list.length)%list.length;openLb(list[cur]);}
+figs.forEach(f=>f.addEventListener('click',()=>openLb(f)));
+document.getElementById('lbClose').addEventListener('click',()=>lb.classList.remove('open'));
+document.getElementById('lbPrev').addEventListener('click',()=>step(-1));
+document.getElementById('lbNext').addEventListener('click',()=>step(1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
 
-    </main>
+// Mood
+const moods=['想晒太阳，不想动','想钻纸箱，谁也别找我','想玩塑料袋，立刻','想睡觉，勿扰','想被摸，但要装作不在意','想随机冲刺三圈'];
+document.getElementById('moodBtn').addEventListener('click',()=>{document.getElementById('moodText').textContent='查理今天：'+moods[Math.floor(Math.random()*moods.length)];});
+document.getElementById('dailyMoodBtn').addEventListener('click',()=>{const d=new Date();const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();document.getElementById('moodText').textContent='今天（'+d.getMonth()+1+'月'+d.getDate()+'日）查理：'+moods[seed%moods.length];});
 
-    <!-- JavaScript Logic -->
-    <script>
-        // --- 1. Copy Code Functionality ---
-        function copyCode() {
-            const code = 'neko';
-            navigator.clipboard.writeText(code).then(() => {
-                alert('提取码 "neko" 已复制到剪贴板！\nExtraction code copied!');
-            }).catch(err => {
-                console.error('Failed to copy: ', err);
-            });
-        }
-
-        // --- 2. Chart.js Initialization ---
-        document.addEventListener('DOMContentLoaded', function() {
-            // Data extraction from "猫咪基本情况说明.pdf" (Visualized)
-            // Traits: "Looks innocent but plotting", "Alert to Rotting", "Exploration"
-            
-            const ctxRadar = document.getElementById('catRadarChart').getContext('2d');
-            
-            new Chart(ctxRadar, {
-                type: 'radar',
-                data: {
-                    labels: ['无辜感 (Innocence)', '憋坏指数 (Scheming)', '环境适应 (Adaptability)', '纸箱兴趣 (Box Love)', '摆烂速度 (Rotting Speed)'],
-                    datasets: [{
-                        label: '新猫咪属性模型',
-                        data: [90, 85, 70, 95, 88], // Hypothetical data based on text descriptions
-                        backgroundColor: 'rgba(230, 126, 34, 0.2)',
-                        borderColor: 'rgba(230, 126, 34, 1)',
-                        pointBackgroundColor: '#5d4037',
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    maintainAspectRatio: false,
-                    scales: {
-                        r: {
-                            angleLines: { color: 'rgba(0,0,0,0.1)' },
-                            grid: { color: 'rgba(0,0,0,0.05)' },
-                            pointLabels: {
-                                font: { size: 10, family: "'Noto Sans SC', sans-serif" },
-                                color: '#5d4037'
-                            },
-                            suggestedMin: 0,
-                            suggestedMax: 100,
-                            ticks: { display: false } // Hide numbers for cleaner look
-                        }
-                    },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return context.label + ': ' + context.raw + '/100';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        });
-
-        // --- 3. Mock Submission Logic ---
-        function submitNames() {
-            const n1 = document.getElementById('name1').value.trim();
-            const n2 = document.getElementById('name2').value.trim();
-            const n3 = document.getElementById('name3').value.trim();
-            const msg = document.getElementById('submit-msg');
-
-            if (!n1 && !n2 && !n3) {
-                msg.textContent = "⚠️ 请至少输入一个名字 / Please enter at least one name.";
-                msg.className = "text-xs text-red-500 font-bold mt-2";
-                return;
-            }
-
-            // Fun random response generator simulating the "Subjective Review"
-            const responses = [
-                "已收到！感觉很夯！(Received! Feels Solid!)",
-                "已收到！这名字有点NPC感... (Received! A bit NPC-like...)",
-                "已提交。评委正在锐评中... (Submitted. Under review...)",
-                "这就去朋友圈拉票！ (Going to get votes!)"
-            ];
-            
-            const randomResponse = responses[Math.floor(Math.random() * responses.length)];
-            
-            msg.textContent = "✅ " + randomResponse;
-            msg.className = "text-xs text-green-600 font-bold mt-2";
-
-            // Clear inputs after 2 seconds
-            setTimeout(() => {
-                document.getElementById('name1').value = '';
-                document.getElementById('name2').value = '';
-                document.getElementById('name3').value = '';
-                msg.textContent = '';
-            }, 3000);
-        }
-    </script>
-
+// Quiz
+const quiz=[
+{q:'查理最喜欢什么？',opts:['纸箱','洗澡','出门散步'],a:0},
+{q:'查理困了会怎么样？',opts:['立刻睡着','先警惕一圈再摆烂','去跑步'],a:1},
+{q:'查理的表情经常在什么之间切换？',opts:['无辜和“我知道你在看我”','开心和难过','饿和更饿'],a:0}];
+let qi=0,score=0;
+const qEl=document.getElementById('quizQ'),oEl=document.getElementById('quizOpts'),rEl=document.getElementById('quizResult');
+function showQ(){const item=quiz[qi];qEl.textContent=(qi+1)+'/'+quiz.length+' · '+item.q;oEl.innerHTML='';rEl.textContent='';item.opts.forEach((t,i)=>{const b=document.createElement('button');b.className='quiz-opt';b.textContent=t;b.addEventListener('click',()=>{const all=oEl.querySelectorAll('button');all.forEach(x=>x.disabled=true);if(i===item.a){b.classList.add('right');score++;}else{b.classList.add('wrong');all[item.a].classList.add('right');}setTimeout(()=>{qi++;if(qi<quiz.length)showQ();else{qEl.textContent='测完了';oEl.innerHTML='';rEl.textContent=score===3?'满分！你和查理心有灵犀。':score===2?'不错，你已经很了解查理了。':'没关系，多看看查理的生活照就熟了。';document.getElementById('quizRestart').style.display='inline-block';}},700);});oEl.appendChild(b);});}
+showQ();
+document.getElementById('quizRestart').addEventListener('click',()=>{qi=0;score=0;document.getElementById('quizRestart').style.display='none';showQ();});
+</script>
 </body>
 </html>
